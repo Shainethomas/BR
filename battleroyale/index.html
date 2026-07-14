@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Battle Royale — Client-Only Prototype</title>
+    <link rel="stylesheet" href="css/battleroyale.css">
+</head>
+<body>
+    <div id="SplashRoot"></div>
+    <div id="AppRoot"></div>
+
+    <!-- core mocks (server, transport, user, config) -->
+    <script src="js/core/Observable.js"></script>
+    <script src="js/core/Config.js"></script>
+    <script src="js/core/Util.js"></script>
+    <script src="js/core/BRMath.js"></script>
+    <script src="js/core/User.js"></script>
+    <script src="js/core/MockServer.js"></script>
+    <script src="js/core/Gateway.js"></script>
+
+    <!-- data libs (faithful ports of MyApp.libs.battleroyale.*) -->
+    <script src="js/libs/BattleRoyaleMemberBase.js"></script>
+    <script src="js/libs/BattleRoyaleBase.js"></script>
+    <script src="js/libs/BattleRoyale.js"></script>
+
+    <!-- views -->
+    <script src="js/views/ViewBase.js"></script>
+    <script src="js/views/GameIntro.js"></script>
+    <script src="js/views/BattleRoyaleJoinPanel.js"></script>
+    <script src="js/views/BattleRoyaleStoreModal.js"></script>
+    <script src="js/views/BattleRoyaleTopStatsBar.js"></script>
+    <script src="js/views/BattleRoyaleRoutePanel.js"></script>
+    <script src="js/views/BattleRoyaleViewTopPanel.js"></script>
+    <script src="js/views/BattleRoyaleMapView.js"></script>
+    <script src="js/views/BattleRoyalePlayerList.js"></script>
+    <script src="js/views/BattleRoyaleFightBox.js"></script>
+    <script src="js/views/BattleRoyaleStickyPanel.js"></script>
+    <script src="js/views/BattleRoyaleResultPanel.js"></script>
+    <script src="js/views/BattleRoyaleEndSplash.js"></script>
+    <script src="js/views/BattleRoyaleView.js"></script>
+    <script src="js/views/BattleRoyaleListPage.js"></script>
+    <script src="js/views/BattleRoyaleRewardsPage.js"></script>
+    <script src="js/views/App.js"></script>
+</body>
+</html>

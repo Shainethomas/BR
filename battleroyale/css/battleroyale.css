@@ -1,0 +1,3057 @@
+/* ==========================================================================
+   BATTLE ROYALE — WARZONE HUD THEME
+   Military shooter aesthetic: chamfered panels, danger stripes, tactical
+   grid map with corner brackets, condensed stencil headers, blood-red
+   accents. Real game assets: Exo font, btn textures, skull/winner art.
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Exo';
+    src: url('../assets/fonts/Exo-Regular.otf');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Exo';
+    src: url('../assets/fonts/Exo-Bold.otf');
+    font-weight: bold;
+}
+
+:root {
+    --bg-0: #060708;
+    --bg-1: #101318;
+    --bg-2: #171b22;
+    --line: #2b323d;
+    --blood: #e01818;
+    --blood-hi: #ff4130;
+    --warn: #ffc926;
+    --warn-hi: #ffe14d;
+    --tac-green: #9fe870;
+    --txt-dim: #8b9199;
+    --display: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'Exo', sans-serif;
+    /* strict rectangular geometry — chamfers disabled everywhere */
+    --chamfer: none;
+    --chamfer-sm: none;
+    --stripes: repeating-linear-gradient(-45deg, var(--warn) 0 0.5em, #0a0a0a 0.5em 1em);
+    --stripes-red: repeating-linear-gradient(-45deg, var(--blood) 0 0.5em, #0a0a0a 0.5em 1em);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Exo', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: bold;
+    color: #fff;
+    min-height: 100vh;
+    background: #000 url('../assets/ui/bg_attack.jpg') center top / cover no-repeat fixed;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(224, 24, 24, 0.18), transparent 55%),
+        linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+    z-index: 0;
+}
+
+#AppRoot {
+    position: relative;
+    z-index: 1;
+    max-width: 42em;
+    margin: 0 auto;
+    padding-bottom: 4em;
+    background: rgba(6, 7, 8, 0.92);
+    box-shadow: 0 0 4em #000;
+    border-left: 1px solid #1c2027;
+    border-right: 1px solid #1c2027;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-shadow: 1px 1px #000;
+}
+
+div,
+span,
+button {
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   DISPLAY TYPE — condensed stencil-style headers
+   ========================================================================== */
+
+.HeaderGraphicPanelLabel,
+.ResultTitle,
+.FightTitle,
+.RouteName,
+.StatValue,
+.CdCard span,
+.PageHeader .PageTitle,
+.ListItemName,
+.JoinTitleName,
+.BRTitleName,
+.RoutePanelTitle {
+    font-family: var(--display);
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SHELL — header, tab bar, page header
+   ========================================================================== */
+
+.HeaderGraphicPanel {
+    position: relative;
+    background: url('../assets/brbanner.png') center 30% / cover no-repeat;
+    padding: 2.1em 1em 1.4em;
+    text-align: center;
+    overflow: hidden;
+}
+
+.HeaderGraphicPanel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(6, 7, 8, 0.92) 95%);
+}
+
+.HeaderGraphicPanel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.45em;
+    background: var(--stripes);
+    opacity: 0.9;
+}
+
+.HeaderGraphicPanelLabel {
+    position: relative;
+    display: inline-block;
+    font-size: 2.5em;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0.06em 0 #7a0b0b, 0 0.12em 0.35em #000;
+}
+
+.HeaderGraphicPanelLabel::before {
+    content: '';
+    position: absolute;
+    inset: -0.12em -0.35em;
+    background: linear-gradient(100deg, var(--blood), #7a0b0b);
+    z-index: -1;
+    clip-path: var(--chamfer-sm);
+    box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.8);
+}
+
+.HeaderSub {
+    position: relative;
+    font-size: 0.62em;
+    letter-spacing: 0.5em;
+    color: var(--warn);
+    margin-top: 0.9em;
+    text-shadow: 1px 1px #000;
+}
+
+.BtnResetDemo {
+    position: absolute;
+    top: 0.6em;
+    right: 0.6em;
+    z-index: 2;
+    font-size: 0.58em;
+    padding: 0.5em 1.1em;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid #3a3e4d;
+    clip-path: var(--chamfer-sm);
+    color: var(--txt-dim);
+}
+
+/* tab bar — angled selector tabs */
+
+.TabPanel {
+    display: flex;
+    background: #0a0c0f;
+    border-bottom: 2px solid var(--blood);
+}
+
+.TabPanelBtn {
+    flex: 1;
+    position: relative;
+    background: transparent;
+    color: var(--txt-dim);
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 1em;
+    letter-spacing: 0.2em;
+    padding: 0.8em 0 0.7em;
+}
+
+.TabPanelBtn.active {
+    color: #fff;
+    background: linear-gradient(180deg, #3a0808, var(--blood) 140%);
+    text-shadow: 0 1px 0 #7a0b0b, 1px 1px 3px #000;
+}
+
+.RewardsBadge {
+    display: inline-block;
+    background: var(--warn);
+    color: #100c02;
+    font-size: 0.7em;
+    min-width: 1.6em;
+    padding: 0.18em 0.4em;
+    margin-left: 0.4em;
+    clip-path: var(--chamfer-sm);
+    text-shadow: none;
+    animation: brPulse 1.4s infinite;
+}
+
+.PageHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    background: #0c0e12 url('../assets/ui/bg_fight.jpg') center / cover no-repeat;
+    background-blend-mode: luminosity;
+    padding: 0.55em 0.8em;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 0.3em 0.8em rgba(0, 0, 0, 0.6);
+}
+
+.PageHeader .BtnBack {
+    background: #171b22;
+    border: 1px solid var(--line);
+    padding: 0.4em 1em;
+    clip-path: var(--chamfer-sm);
+    font-size: 0.8em;
+}
+
+.PageHeader .PageTitle {
+    font-size: 1.25em;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+}
+
+#TabContent {
+    padding: 0.8em;
+}
+
+/* ==========================================================================
+   PANEL PRIMITIVE — chamfered gunmetal plate with top light
+   ========================================================================== */
+
+.BattleRoyaleJoinPanel,
+.BattleRoyaleViewTopPanel,
+.BattleRoyaleRoutePanel,
+.BattleRoyaleResultPanel,
+.BattleRoyaleListItem,
+.BattleRoyaleRewardItem,
+.BattleRoyaleAlertPanel {
+    position: relative;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 18%),
+        linear-gradient(#151920, #0d1015);
+    border: 1px solid var(--line);
+    clip-path: var(--chamfer);
+    padding: 1em;
+    margin-bottom: 0.8em;
+}
+
+/* section label — skewed red tag */
+
+.PlayerListSectionTitle,
+.JoinInfoTitle,
+.NextTargetsTitle {
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 0.78em;
+    letter-spacing: 0.16em;
+    color: #fff;
+    background: linear-gradient(100deg, var(--blood), #6d0d0d);
+    padding: 0.35em 1.1em 0.3em 0.8em;
+    margin: 0.4em 0 0.5em;
+    text-shadow: 1px 1px #000;
+    border: 0;
+}
+
+/* ==========================================================================
+   GLOBAL FLIERS + CONFIRM
+   ========================================================================== */
+
+.GlobalFlier {
+    position: fixed;
+    top: 0.6em;
+    left: 50%;
+    transform: translate(-50%, -160%);
+    background: rgba(8, 9, 11, 0.96);
+    border: 1px solid var(--line);
+    border-left: 0.3em solid var(--warn);
+    clip-path: var(--chamfer-sm);
+    padding: 0.6em 1.3em;
+    font-size: 0.85em;
+    z-index: 99999;
+    transition: transform 0.3s ease;
+    max-width: 90%;
+    text-align: center;
+}
+
+.GlobalFlier.show {
+    transform: translate(-50%, 0);
+}
+
+.GlobalFlier.flier-pass {
+    border-left-color: var(--tac-green);
+    color: var(--tac-green);
+}
+
+.GlobalFlier.flier-fail {
+    border-left-color: var(--blood-hi);
+    color: var(--blood-hi);
+}
+
+.ConfirmOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+}
+
+.ConfirmBox {
+    background: linear-gradient(#151920, #0d1015);
+    border: 1px solid var(--line);
+    border-top: 0.3em solid var(--blood);
+    clip-path: var(--chamfer);
+    padding: 1.3em;
+    max-width: 22em;
+    width: 90%;
+    text-align: center;
+}
+
+.ConfirmTitle {
+    font-family: var(--display);
+    font-size: 1.3em;
+    margin-bottom: 0.5em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ConfirmMessage {
+    font-size: 0.85em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin-bottom: 1em;
+}
+
+.ConfirmButtons {
+    display: flex;
+    gap: 0.6em;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   BUTTONS — game textures on chamfered slabs
+   ========================================================================== */
+
+.BtnJoin,
+.BtnGo,
+.BtnView,
+.BtnAccept,
+.BtnConfirm,
+.BtnCollect,
+.BtnAttack,
+.BtnMapAttack,
+.BtnAttackAgain,
+.BtnLeave,
+.BtnCancel,
+.BtnCloseFight,
+.BtnClosePlayerPanel {
+    background-color: transparent;
+    background-image: url('../assets/ui/btn_grey.png');
+    background-size: 100% 100%;
+    clip-path: var(--chamfer-sm);
+    padding: 0.55em 1.2em;
+    font-size: 0.85em;
+}
+
+.BtnJoin,
+.BtnGo,
+.BtnView,
+.BtnAccept,
+.BtnConfirm {
+    background-image: url('../assets/ui/btn_yellow.png');
+    color: #171201;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.BtnCollect {
+    background-image: url('../assets/ui/btn_green.png');
+}
+
+.BtnAttack,
+.BtnMapAttack,
+.BtnAttackAgain {
+    background-image: url('../assets/ui/btn_red.png');
+    box-shadow: 0 0 0.6em rgba(224, 24, 24, 0.65);
+    animation: brAttackPulse 1.6s infinite;
+}
+
+@keyframes brAttackPulse {
+    50% {
+        box-shadow: 0 0 1.1em rgba(224, 24, 24, 0.95);
+    }
+}
+
+.BtnCollect:disabled {
+    background-image: url('../assets/ui/btn_disabled.png');
+    color: #777;
+    animation: none;
+    box-shadow: none;
+    cursor: default;
+}
+
+/* the big CTA — striped hazard frame */
+
+.BtnJoin,
+.BtnLeave {
+    display: block;
+    width: 100%;
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 1.25em;
+    letter-spacing: 0.22em;
+    padding: 0.75em 0;
+    margin-bottom: 0.35em;
+    border: 0;
+}
+
+.JoinCtaFrame {
+    padding: 0.28em;
+    background: var(--stripes);
+    clip-path: var(--chamfer-sm);
+    margin-bottom: 0.6em;
+}
+
+.JoinCtaFrame .BtnJoin,
+.JoinCtaFrame .BtnLeave {
+    margin-bottom: 0;
+}
+
+.BtnLeave {
+    background-image: url('../assets/ui/btn_red.png');
+}
+
+/* ==========================================================================
+   LOBBY
+   ========================================================================== */
+
+.BattleRoyaleTabPanelRow {
+    display: flex;
+    gap: 0.35em;
+    margin-bottom: 0.8em;
+}
+
+.FilterBtn {
+    flex: 1;
+    background: #10131a;
+    border: 1px solid var(--line);
+    color: var(--txt-dim);
+    padding: 0.6em 0;
+    font-size: 0.78em;
+}
+
+.FilterBtn.active {
+    background: linear-gradient(180deg, #3a0808, var(--blood) 160%);
+    color: #fff;
+    border-color: var(--blood);
+}
+
+.BattleRoyaleAlertPanel {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    border-left: 0.35em solid var(--warn);
+    padding: 0.7em 0.9em;
+}
+
+.BattleRoyaleAlertPanel img {
+    width: 2.4em;
+    height: 2.4em;
+    filter: drop-shadow(0 0 0.3em rgba(255, 201, 38, 0.7));
+}
+
+.BattleRoyaleAlertPanel .AlertText {
+    flex: 1;
+    font-size: 0.85em;
+    line-height: 1.45;
+}
+
+.BattleRoyaleAlertPanel .AlertText b {
+    color: var(--warn);
+}
+
+.BattleRoyaleListItem {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.8em;
+}
+
+.ListItemThumb {
+    width: 4em;
+    height: 4em;
+    object-fit: cover;
+    clip-path: var(--chamfer-sm);
+    border: 1px solid var(--line);
+}
+
+.ListItemInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.ListItemName {
+    font-size: 1.15em;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+}
+
+.ListItemMeta {
+    font-size: 0.72em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin: 0.3em 0;
+}
+
+.ListItemPrize {
+    font-size: 0.82em;
+    color: var(--tac-green);
+    text-shadow: 1px 1px #000;
+}
+
+.ListItemRight {
+    text-align: center;
+}
+
+.ListItemCountdown {
+    font-size: 0.68em;
+    color: var(--txt-dim);
+    margin-bottom: 0.5em;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.ListItemCountdown b {
+    display: inline-block;
+    color: var(--warn);
+    font-size: 1.35em;
+    font-family: var(--display);
+    font-weight: normal;
+    letter-spacing: 0.06em;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    background: var(--blood-hi);
+    border-radius: 0;
+    box-shadow: 0 0 0.5em var(--blood-hi);
+    animation: brPulse 1s infinite;
+}
+
+@keyframes brPulse {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+.ListEmpty,
+.ListLoading,
+.PlayerListEmpty {
+    text-align: center;
+    color: #5c636c;
+    padding: 1.4em 0;
+    font-size: 0.85em;
+    font-weight: normal;
+}
+
+/* difficulty chip */
+
+.DifficultyBadge {
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 0.58em;
+    letter-spacing: 0.2em;
+    padding: 0.35em 0.9em 0.25em;
+    vertical-align: middle;
+    text-shadow: 1px 1px #000;
+}
+
+.DifficultyBadge.diff-easy {
+    background: linear-gradient(#57731a, #33450c);
+    border: 1px solid #85a52e;
+    color: #dcff9a;
+}
+
+.DifficultyBadge.diff-hard {
+    background: var(--stripes-red);
+    border: 1px solid var(--blood-hi);
+    color: #fff;
+    animation: brPulse 1.4s infinite;
+}
+
+.JoinTitleRow .DifficultyBadge {
+    margin-left: auto;
+    font-size: 0.72em;
+}
+
+/* ==========================================================================
+   JOIN PANEL
+   ========================================================================== */
+
+.JoinTitleRow,
+.BRTitleRow {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin-bottom: 0.9em;
+}
+
+.JoinBattleIcon,
+.BRTitleIcon {
+    width: 2.6em;
+    height: 2.6em;
+    filter: drop-shadow(0 0 0.35em rgba(224, 24, 24, 0.8));
+}
+
+.JoinTitleName,
+.BRTitleName {
+    font-size: 1.5em;
+    line-height: 1;
+    text-shadow: 2px 2px #000;
+}
+
+.TierName,
+.BRTierName {
+    font-size: 0.75em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin-top: 0.25em;
+}
+
+.JoinTopSection {
+    display: flex;
+    gap: 0.6em;
+    margin-bottom: 1em;
+}
+
+.StartsInBox,
+.PlayersJoinedBox {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--line);
+    clip-path: var(--chamfer-sm);
+    padding: 0.8em;
+    text-align: center;
+}
+
+.BoxLabel {
+    font-size: 0.6em;
+    letter-spacing: 0.28em;
+    color: var(--txt-dim);
+    margin-bottom: 0.6em;
+}
+
+.CountdownCards {
+    display: flex;
+    gap: 0.35em;
+    justify-content: center;
+}
+
+.CdCard {
+    background: #05060814;
+    background: #050608;
+    border: 1px solid #262c36;
+    border-bottom: 2px solid var(--blood);
+    padding: 0.35em 0.45em;
+    min-width: 2.7em;
+}
+
+.CdCard span {
+    display: block;
+    font-size: 1.55em;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 0.4em rgba(255, 201, 38, 0.5), 1px 1px #000;
+}
+
+.CdCard label {
+    font-size: 0.52em;
+    color: var(--txt-dim);
+    letter-spacing: 0.18em;
+}
+
+.PlayerCount {
+    font-family: var(--display);
+    font-size: 1.55em;
+    line-height: 1;
+    margin-bottom: 0.35em;
+    text-shadow: 2px 2px #000;
+}
+
+.PlayerProgressBar {
+    position: relative;
+    height: 0.75em;
+    background: #05060a;
+    border: 1px solid #262c36;
+    overflow: hidden;
+    margin-bottom: 0.4em;
+}
+
+.PlayerProgressFill {
+    height: 100%;
+    background: linear-gradient(90deg, #57731a, var(--tac-green));
+    transition: width 0.5s;
+}
+
+.PlayerProgressBar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 0.55em, rgba(0, 0, 0, 0.55) 0.55em 0.65em);
+}
+
+.state-filling .PlayerProgressFill {
+    background: linear-gradient(90deg, #8f6b06, var(--warn));
+}
+
+.state-critical .PlayerProgressFill,
+.state-full .PlayerProgressFill {
+    background: linear-gradient(90deg, #7a0b0b, var(--blood-hi));
+}
+
+.SpotsRemaining {
+    font-size: 0.68em;
+    font-weight: normal;
+    color: var(--txt-dim);
+}
+
+.RescheduleNote {
+    font-size: 0.68em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    text-align: center;
+    margin: 0 0 0.9em;
+}
+
+.JoinStatsRow {
+    display: flex;
+    gap: 0.35em;
+    margin-bottom: 0.9em;
+}
+
+.JoinStat {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--line);
+    border-top: 2px solid #3d454f;
+    padding: 0.6em 0.2em;
+    text-align: center;
+}
+
+.JoinStat span {
+    display: block;
+    font-family: var(--display);
+    font-size: 0.95em;
+    color: #fff;
+    text-shadow: 1px 1px #000;
+}
+
+.JoinStat label {
+    font-size: 0.48em;
+    letter-spacing: 0.14em;
+    color: var(--txt-dim);
+}
+
+.StatusValue.state-open {
+    color: var(--tac-green);
+}
+
+.StatusValue.state-waiting {
+    color: var(--warn);
+}
+
+.StatusValue.state-active {
+    color: var(--blood-hi);
+}
+
+.JoinInfoPanel {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+    clip-path: var(--chamfer-sm);
+    padding: 0.9em;
+}
+
+.JoinInfoPanel ul {
+    list-style: none;
+}
+
+.JoinInfoPanel li {
+    font-size: 0.78em;
+    font-weight: normal;
+    color: #c7ccd3;
+    padding: 0.32em 0 0.32em 1.3em;
+    position: relative;
+}
+
+.JoinInfoPanel li::before {
+    content: '▸';
+    position: absolute;
+    left: 0.2em;
+    color: var(--blood-hi);
+}
+
+/* ==========================================================================
+   ROUTE PANEL — deployment plan
+   ========================================================================== */
+
+.BattleRoyaleRoutePanel {
+    border-top: 0.3em solid var(--warn);
+}
+
+.RoutePanelTitle {
+    font-size: 1.15em;
+    margin-bottom: 0.25em;
+    text-shadow: 2px 2px #000;
+}
+
+.RouteCountdown {
+    color: var(--blood-hi);
+}
+
+.RoutePanelSub {
+    font-size: 0.7em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin-bottom: 0.8em;
+}
+
+.RouteCards {
+    display: flex;
+    gap: 0.55em;
+}
+
+.RouteCard {
+    flex: 1;
+    position: relative;
+    background:
+        linear-gradient(rgba(5, 6, 8, 0.75), rgba(5, 6, 8, 0.92)),
+        url('../assets/ui/base_grid.jpg') center / cover;
+    border: 1px solid var(--line);
+    clip-path: var(--chamfer-sm);
+    padding: 0.85em 0.5em 0.7em;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.RouteCard:hover {
+    border-color: var(--warn);
+    transform: translateY(-0.15em);
+}
+
+.RouteCard.selected {
+    border-color: var(--warn);
+    box-shadow: 0 0 1em rgba(255, 201, 38, 0.45), inset 0 0 2em rgba(255, 201, 38, 0.12);
+}
+
+.RouteCard.selected::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.3em;
+    background: var(--stripes);
+}
+
+.RouteName {
+    font-size: 0.95em;
+    color: var(--warn);
+    margin-bottom: 0.35em;
+    text-shadow: 1px 1px #000;
+}
+
+.RoutePathLabel {
+    font-size: 0.62em;
+    font-weight: normal;
+    color: #dfe3e8;
+    margin-bottom: 0.55em;
+    line-height: 1.5;
+}
+
+.RouteCount {
+    display: inline-block;
+    font-size: 0.58em;
+    letter-spacing: 0.12em;
+    color: var(--tac-green);
+    background: rgba(159, 232, 112, 0.1);
+    border: 1px solid rgba(159, 232, 112, 0.35);
+    padding: 0.2em 0.7em;
+    margin-bottom: 0.45em;
+}
+
+.RoutePicked {
+    font-size: 0.56em;
+    letter-spacing: 0.18em;
+    color: #5c636c;
+}
+
+.RouteCard.selected .RoutePicked {
+    color: var(--tac-green);
+}
+
+/* ==========================================================================
+   BATTLE VIEW — mode-driven visibility
+   ========================================================================== */
+
+.BattleRoyaleView .ResultPanelSlot {
+    display: none;
+}
+
+.BattleRoyaleView.mode-ended .ResultPanelSlot,
+.BattleRoyaleView.mode-dead .ResultPanelSlot {
+    display: block;
+}
+
+.BattleRoyaleView.mode-open .BattleWinners {
+    display: none;
+}
+
+/* result splash */
+
+.BattleRoyaleResultPanel {
+    text-align: center;
+    padding: 1.4em 1em 1.2em;
+    border-top: 0.35em solid var(--blood);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(224, 24, 24, 0.28), transparent 65%),
+        linear-gradient(#151920, #0d1015);
+}
+
+.mode-ended .BattleRoyaleResultPanel {
+    border-top-color: var(--warn);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 201, 38, 0.22), transparent 65%),
+        linear-gradient(#151920, #0d1015);
+}
+
+.mode-dead .BattleRoyaleResultPanel::before {
+    content: '';
+    display: block;
+    width: 3.2em;
+    height: 3.2em;
+    margin: 0 auto 0.5em;
+    background: url('../assets/ui/skull_90.png') center / contain no-repeat;
+    filter: drop-shadow(0 0 0.6em rgba(224, 24, 24, 0.9));
+}
+
+.ResultTitle {
+    font-size: 2em;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35em;
+    text-shadow: 0 0.08em 0 #7a0b0b, 2px 2px 6px #000;
+}
+
+.ResultEliminatedBy,
+.ResultStats {
+    font-size: 0.8em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin-bottom: 0.4em;
+}
+
+.ResultEliminatedBy b {
+    color: var(--blood-hi);
+}
+
+.ResultFinalRank {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 1.05em;
+    color: #fff;
+    background: linear-gradient(100deg, #3a0808, var(--blood));
+    clip-path: var(--chamfer-sm);
+    padding: 0.3em 1.2em;
+    margin-bottom: 0.7em;
+    letter-spacing: 0.12em;
+}
+
+.ResultFinalRank b {
+    color: var(--warn);
+}
+
+.BtnAccept {
+    margin-top: 0.4em;
+    font-size: 1em;
+    padding: 0.7em 2em;
+}
+
+/* ==========================================================================
+   TOP PANEL — match HUD
+   ========================================================================== */
+
+.BattleRoyaleViewTopPanel {
+    padding: 0.9em;
+}
+
+.BattleStatsRow {
+    display: flex;
+    gap: 0.45em;
+    margin-bottom: 0.7em;
+}
+
+.StatBox {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--line);
+    border-top: 2px solid #3d454f;
+    clip-path: var(--chamfer-sm);
+    padding: 0.65em 0.3em 0.5em;
+    text-align: center;
+}
+
+.StatBox.BattleEndsIn {
+    border-top-color: var(--blood);
+}
+
+.StatBox.SurvivorCount {
+    border-top-color: var(--tac-green);
+}
+
+.StatBox.TimeLeft {
+    border-top-color: var(--warn);
+}
+
+.StatBox.inactive {
+    opacity: 0.35;
+}
+
+.StatValue {
+    font-size: 1.5em;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+}
+
+.SurvivorCount .StatValue {
+    color: var(--tac-green);
+}
+
+.TimeLeft .StatValue {
+    color: var(--warn);
+}
+
+.StatLabel {
+    font-size: 0.5em;
+    letter-spacing: 0.2em;
+    color: var(--txt-dim);
+    margin-top: 0.4em;
+}
+
+.BattlePrizePoolContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    background:
+        linear-gradient(90deg, rgba(159, 232, 112, 0.12), rgba(0, 0, 0, 0.5)),
+        rgba(0, 0, 0, 0.4);
+    border: 1px solid #3c4d22;
+    clip-path: var(--chamfer-sm);
+    padding: 0.5em 0.9em;
+    margin-bottom: 0.7em;
+}
+
+.PrizePoolIcon {
+    width: 1.7em;
+    height: 1.7em;
+    object-fit: contain;
+    filter: drop-shadow(0 0 0.3em rgba(159, 232, 112, 0.5));
+}
+
+.PrizePoolLabel {
+    font-size: 0.62em;
+    letter-spacing: 0.26em;
+    color: var(--txt-dim);
+    flex: 1;
+}
+
+.BattlePrizePoolAmount {
+    font-family: var(--display);
+    font-size: 1.15em;
+    color: var(--tac-green);
+    text-shadow: 1px 1px #000;
+}
+
+.BattlePlayerDetailsPanel.visitor .PlayerDetailsHealth,
+.BattlePlayerDetailsPanel.visitor .BoostListPanel,
+.BattlePlayerDetailsPanel.visitor .PlayerDetailsStats {
+    display: none;
+}
+
+.PlayerDetailsRow {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    margin-bottom: 0.7em;
+}
+
+.PlayerDetailsIdentity {
+    flex: 1;
+}
+
+.PlayerDetailsName {
+    font-family: var(--display);
+    font-size: 1.05em;
+    text-shadow: 1px 1px #000;
+}
+
+.PlayerDetailsStats {
+    font-size: 0.72em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin-top: 0.25em;
+}
+
+.PlayerDetailsHealth {
+    flex: 1.5;
+}
+
+.HealthTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.62em;
+    letter-spacing: 0.16em;
+    color: var(--txt-dim);
+    margin-bottom: 0.4em;
+}
+
+.HealthTitle img {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+.BattleHealthValue {
+    margin-left: auto;
+    color: var(--tac-green);
+    font-family: var(--display);
+    font-size: 1.2em;
+    text-shadow: 1px 1px #000;
+}
+
+/* segmented military health bar */
+
+.HealthBar,
+.StickyHealthBar {
+    position: relative;
+    height: 0.8em;
+    background: #05060a;
+    border: 1px solid #2b323d;
+    overflow: hidden;
+}
+
+.HealthBarFill,
+.HealthFill {
+    height: 100%;
+    background: linear-gradient(90deg, #4d7c17, var(--tac-green));
+    transition: width 0.4s;
+    box-shadow: 0 0 0.6em rgba(159, 232, 112, 0.5);
+}
+
+.HealthBar::after,
+.StickyHealthBar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 0.48em, rgba(0, 0, 0, 0.6) 0.48em 0.58em);
+    pointer-events: none;
+}
+
+.HealthBarFill.low,
+.HealthFill.low {
+    background: linear-gradient(90deg, #7a0b0b, var(--blood-hi));
+    box-shadow: 0 0 0.6em rgba(224, 24, 24, 0.7);
+    animation: brPulse 0.9s infinite;
+}
+
+/* boosts + airdrop */
+
+/* horizontal strip: airdrop pinned left, boosts scroll beside it */
+
+.BoostListPanel {
+    display: flex;
+    gap: 0.5em;
+    align-items: stretch;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #1d222b;
+    clip-path: var(--chamfer-sm);
+    padding: 0.35em;
+}
+
+.BoostItems {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 0.5em;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #3d454f transparent;
+    padding-bottom: 0.15em;
+}
+
+.BoostItems::-webkit-scrollbar {
+    height: 0.35em;
+}
+
+.BoostItems::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.BoostItems::-webkit-scrollbar-thumb {
+    background: #3d454f;
+    border-radius: 0;
+}
+
+.BoostItems::-webkit-scrollbar-thumb:hover {
+    background: var(--blood);
+}
+
+.BtnAirdrop {
+    flex-shrink: 0;
+}
+
+.BoostItem {
+    flex-shrink: 0;
+}
+
+.BtnAirdrop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    padding: 0.55em 0.8em 0.45em;
+    font-size: 0.68em;
+    min-width: 6.5em;
+}
+
+.BtnAirdrop img {
+    width: 2.2em;
+    height: 2.2em;
+    object-fit: contain;
+}
+
+/* DISABLED (cooldown): flat locked plate — greyed icon, dim countdown */
+
+.BtnAirdrop:disabled {
+    background: #0a0c10;
+    border: 1px solid #232932;
+    border-top: 2px solid #2e3540;
+    color: #5c636c;
+    cursor: default;
+    animation: none;
+    box-shadow: inset 0 0.2em 0.6em rgba(0, 0, 0, 0.8);
+}
+
+.BtnAirdrop:disabled img {
+    filter: grayscale(1) brightness(0.55);
+    opacity: 0.6;
+    animation: none;
+}
+
+.BtnAirdrop:disabled .AirdropLabel {
+    color: #5c636c;
+}
+
+/* ENABLED (ready): armed gold plate — striped top rail, glow, floating crate */
+
+.BtnAirdrop.ready {
+    background: linear-gradient(180deg, rgba(255, 201, 38, 0.22), rgba(10, 12, 16, 0.9) 65%);
+    border: 1px solid var(--warn);
+    border-top: 0;
+    padding-top: 0.75em;
+    color: var(--warn-hi);
+    animation: brAirdropPulse 1.2s infinite;
+}
+
+.BtnAirdrop.ready::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.35em;
+    background: var(--stripes);
+}
+
+.BtnAirdrop.ready img {
+    filter: drop-shadow(0 0 0.4em rgba(255, 201, 38, 0.9));
+    animation: brAirdropFloat 1.6s ease-in-out infinite;
+}
+
+.BtnAirdrop.ready .AirdropLabel {
+    color: var(--warn-hi);
+    text-shadow: 0 0 0.5em rgba(255, 201, 38, 0.7), 1px 1px #000;
+}
+
+@keyframes brAirdropPulse {
+    50% {
+        box-shadow: 0 0 1em rgba(255, 201, 38, 0.65);
+    }
+}
+
+@keyframes brAirdropFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-0.25em);
+    }
+}
+
+.BoostItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--line);
+    clip-path: var(--chamfer-sm);
+    padding: 0.4em 0.75em;
+    font-size: 0.68em;
+    min-width: 5.6em;
+}
+
+.BoostItem:hover {
+    border-color: var(--warn);
+}
+
+.BoostItem .BoostIcon {
+    font-size: 1.7em;
+    filter: drop-shadow(0 0 0.2em rgba(0, 0, 0, 0.9));
+}
+
+.BoostItem .BoostQty {
+    color: var(--warn);
+}
+
+.BoostEmpty {
+    font-size: 0.7em;
+    font-weight: normal;
+    color: #5c636c;
+    align-self: center;
+    padding: 0 0.6em;
+}
+
+.BoostActiveContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 0.6em;
+    background: linear-gradient(90deg, rgba(159, 232, 112, 0.14), rgba(0, 0, 0, 0.4));
+    border: 1px solid #3c4d22;
+    clip-path: var(--chamfer-sm);
+    padding: 0.4em 0.8em;
+    font-size: 0.76em;
+}
+
+.BoostActiveTimer {
+    margin-left: auto;
+    color: var(--tac-green);
+    font-family: var(--display);
+}
+
+/* ==========================================================================
+   MAP — tactical satellite frame
+   ========================================================================== */
+
+.BattleMapSection {
+    position: relative;
+    margin-bottom: 0.8em;
+}
+
+.BattleRoyaleMapView {
+    position: relative;
+    overflow: hidden;
+    height: 20em;
+    background: #05070a;
+    border: 1px solid var(--line);
+}
+
+.BattleRoyaleMapView .Unit {
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.BattleRoyaleMapView .Canvas {
+    position: relative;
+    width: 65em;
+    height: 65em;
+    background: url('../assets/brmap.jpg') 0 0 / 100% 100% no-repeat, #0a0d12;
+    transition: margin-left 1s linear, margin-top 1s linear;
+}
+
+/* tactical grid over the world */
+
+.BattleRoyaleMapView .Canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(0deg, rgba(159, 232, 112, 0.05) 0 1px, transparent 1px 6.5em),
+        repeating-linear-gradient(90deg, rgba(159, 232, 112, 0.05) 0 1px, transparent 1px 6.5em);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.BattleRoyaleMapView.panning .Canvas {
+    transition: margin-left 1.05s linear, margin-top 1.05s linear;
+}
+
+/* HUD frame: vignette + corner brackets + scanline */
+
+.BattleRoyaleMapView::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+    box-shadow: inset 0 0 5em rgba(0, 0, 0, 0.95);
+    background:
+        linear-gradient(var(--warn), var(--warn)) 0.6em 0.6em / 1.4em 2px,
+        linear-gradient(var(--warn), var(--warn)) 0.6em 0.6em / 2px 1.4em,
+        linear-gradient(var(--warn), var(--warn)) calc(100% - 0.6em) 0.6em / 1.4em 2px,
+        linear-gradient(var(--warn), var(--warn)) calc(100% - 0.6em) 0.6em / 2px 1.4em,
+        linear-gradient(var(--warn), var(--warn)) 0.6em calc(100% - 0.6em) / 1.4em 2px,
+        linear-gradient(var(--warn), var(--warn)) 0.6em calc(100% - 0.6em) / 2px 1.4em,
+        linear-gradient(var(--warn), var(--warn)) calc(100% - 0.6em) calc(100% - 0.6em) / 1.4em 2px,
+        linear-gradient(var(--warn), var(--warn)) calc(100% - 0.6em) calc(100% - 0.6em) / 2px 1.4em,
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 4px);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+
+.BattleRoyaleMapView::before {
+    content: 'SAT-LINK ▮ LIVE';
+    position: absolute;
+    top: 0.75em;
+    right: 1.1em;
+    z-index: 9;
+    font-size: 0.55em;
+    letter-spacing: 0.3em;
+    color: var(--tac-green);
+    text-shadow: 0 0 0.5em rgba(159, 232, 112, 0.8);
+    animation: brPulse 2s infinite;
+    pointer-events: none;
+}
+
+.BattleRoyaleMapView.ended .Canvas {
+    filter: grayscale(0.75) brightness(0.55);
+}
+
+.BattleRoyaleMapView.ended::before {
+    content: 'SAT-LINK ▮ ENDED';
+    color: var(--blood-hi);
+}
+
+.MapCenterMarker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2.8em;
+    height: 2.8em;
+    z-index: 3;
+    filter: drop-shadow(0 0 0.5em rgba(255, 201, 38, 0.8));
+}
+
+/* safe-zone ring: double ring + rotating dashes + soft red outside glow */
+
+.Pointer {
+    position: absolute;
+    border: 0.22em dashed rgba(255, 65, 48, 0.9);
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    animation: brRotate 26s linear infinite;
+    box-shadow:
+        0 0 1.4em rgba(224, 24, 24, 0.55),
+        inset 0 0 1.6em rgba(224, 24, 24, 0.3);
+}
+
+.Pointer::after {
+    content: '';
+    position: absolute;
+    inset: 4%;
+    border: 1px solid rgba(255, 201, 38, 0.4);
+    border-radius: 50%;
+}
+
+@keyframes brRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* player dots */
+
+.BattleRoyaleMapViewItem {
+    position: absolute;
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 0;
+    border: 0.14em solid rgba(255, 255, 255, 0.6);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: margin-left 1s linear, margin-top 1s linear;
+    box-shadow: 0 0.2em 0.5em rgba(0, 0, 0, 0.7);
+}
+
+.BattleRoyaleMapViewItem .DotInitial {
+    font-size: 0.95em;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.BattleRoyaleMapViewItem .DotName {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.52em;
+    font-weight: normal;
+    white-space: nowrap;
+    color: #e6e9ec;
+    text-shadow: 0 0 0.4em #000, 1px 1px #000;
+    margin-top: 0.35em;
+    pointer-events: none;
+}
+
+.BattleRoyaleMapViewItem.me {
+    border-color: var(--warn);
+    box-shadow: 0 0 1em rgba(255, 201, 38, 0.9);
+    z-index: 5;
+}
+
+.BattleRoyaleMapViewItem.me::after {
+    content: '';
+    position: absolute;
+    inset: -0.55em;
+    border: 1px solid rgba(255, 201, 38, 0.55);
+    border-radius: 0;
+    animation: brPingRing 1.6s ease-out infinite;
+}
+
+@keyframes brPingRing {
+    0% {
+        transform: scale(0.7);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+.BattleRoyaleMapViewItem.me .DotName {
+    color: var(--warn);
+    font-weight: bold;
+}
+
+/* districts + route path */
+
+.DistrictLabel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    font-size: 0.68em;
+    letter-spacing: 0.28em;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 0.5em #000, 1px 1px 2px #000;
+    border: 1px solid rgba(159, 232, 112, 0.35);
+    border-left: 0.3em solid rgba(159, 232, 112, 0.7);
+    padding: 0.3em 0.8em;
+    background: rgba(5, 7, 10, 0.55);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.RoutePathSeg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0;
+    transform-origin: 0 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* other squads' routes — visible but dim */
+
+.RoutePathSeg.other {
+    border-top: 0.16em dashed rgba(255, 255, 255, 0.28);
+}
+
+/* my route — highlighted gold */
+
+.RoutePathSeg.mine {
+    border-top: 0.24em dashed rgba(255, 201, 38, 0.85);
+    filter: drop-shadow(0 0 0.35em rgba(255, 201, 38, 0.7));
+    z-index: 3;
+}
+
+/* kill feed toast over the map */
+
+.MapEventFlierContainer {
+    position: absolute;
+    top: 0.7em;
+    left: 50%;
+    transform: translate(-50%, -220%);
+    z-index: 9;
+    transition: transform 0.35s ease;
+}
+
+.MapEventFlierContainer.show {
+    transform: translate(-50%, 0);
+}
+
+.MapEventFlierMessage {
+    background: rgba(5, 6, 8, 0.94);
+    border: 1px solid var(--blood);
+    border-left: 0.35em solid var(--blood-hi);
+    clip-path: var(--chamfer-sm);
+    padding: 0.45em 1.1em;
+    font-size: 0.72em;
+    white-space: nowrap;
+}
+
+.MapEventFlierMessage b {
+    color: var(--blood-hi);
+}
+
+.JoinedCountLabel {
+    position: absolute;
+    bottom: 0.9em;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    background: rgba(5, 6, 8, 0.85);
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    clip-path: var(--chamfer-sm);
+    padding: 0.45em 1.2em;
+    font-size: 0.72em;
+    font-family: var(--display);
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+}
+
+/* winners podium over the map */
+
+.BattleWinners {
+    position: absolute;
+    top: 2.6em;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.7em;
+    pointer-events: none;
+}
+
+.BattleRoyaleWinnersItem {
+    pointer-events: auto;
+    background:
+        linear-gradient(rgba(5, 6, 8, 0.88), rgba(5, 6, 8, 0.95)),
+        url('../assets/ui/base_grid.jpg') center / cover;
+    border: 1px solid var(--warn);
+    clip-path: var(--chamfer-sm);
+    padding: 0.55em 1em;
+    text-align: center;
+}
+
+.BattleRoyaleWinnersItem.rank-1 {
+    box-shadow: 0 0 1.4em rgba(255, 201, 38, 0.75);
+    transform: scale(1.12);
+    background:
+        url('../assets/ui/winner.png') center 0.4em / 90% auto no-repeat,
+        linear-gradient(rgba(5, 6, 8, 0.88), rgba(5, 6, 8, 0.95));
+    padding-top: 1.1em;
+}
+
+.WinnerMedal {
+    font-size: 1.4em;
+    filter: drop-shadow(0 0 0.4em rgba(255, 201, 38, 0.8));
+}
+
+.WinnerName {
+    font-family: var(--display);
+    font-size: 0.75em;
+    letter-spacing: 0.08em;
+    max-width: 8.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 1px 1px #000;
+}
+
+.WinnerStats {
+    font-size: 0.58em;
+    color: var(--txt-dim);
+}
+
+/* map player panel */
+
+.BattleRoyaleMapPlayerPanel {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    background: linear-gradient(#151920, #0d1015);
+    border: 1px solid var(--warn);
+    clip-path: var(--chamfer-sm);
+    padding: 0 0.9em;
+    margin-bottom: 0.8em;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.BattleRoyaleMapPlayerPanel.panel-open {
+    max-height: 5em;
+    padding: 0.7em 0.9em;
+}
+
+.PlayerPanelInfo {
+    flex: 1;
+}
+
+.PlayerPanelName {
+    font-family: var(--display);
+    font-size: 1em;
+    text-shadow: 1px 1px #000;
+}
+
+.PlayerPanelMeta {
+    font-size: 0.72em;
+    font-weight: normal;
+    color: var(--txt-dim);
+}
+
+.PlayerPanelActions {
+    display: flex;
+    gap: 0.5em;
+}
+
+/* ==========================================================================
+   CONTENT TABS + PLAYER LIST
+   ========================================================================== */
+
+.ContentTabs {
+    display: flex;
+    gap: 0.35em;
+    margin-bottom: 0.6em;
+}
+
+.ContentTabs .TabBtn {
+    flex: 1;
+    background: #10131a;
+    border: 1px solid var(--line);
+    color: var(--txt-dim);
+    padding: 0.6em 0;
+    font-size: 0.78em;
+}
+
+.ContentTabs .TabBtn.active {
+    background: linear-gradient(180deg, #3a0808, var(--blood) 160%);
+    color: #fff;
+    border-color: var(--blood);
+}
+
+.PlayerListSection {
+    margin-bottom: 1em;
+}
+
+.BattleRoyalePlayerItem {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent 30%), #10131a;
+    border: 1px solid #1d222b;
+    border-left: 0.3em solid #2b323d;
+    padding: 0.5em 0.7em;
+    margin-bottom: 0.3em;
+}
+
+.BattleRoyalePlayerItem.is-me {
+    border-left-color: var(--warn);
+    background: linear-gradient(90deg, rgba(255, 201, 38, 0.08), transparent 40%), #10131a;
+}
+
+.BattleRoyalePlayerItem.is-eliminated {
+    opacity: 0.45;
+    border-left-color: var(--blood);
+}
+
+.PlayerIndex {
+    width: 1.9em;
+    text-align: center;
+    color: #5c636c;
+    font-family: var(--display);
+    font-size: 0.85em;
+}
+
+.PlayerAvatar {
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    text-shadow: 1px 1px #000;
+}
+
+.PlayerIdentity {
+    flex: 1;
+    min-width: 0;
+}
+
+.PlayerName {
+    display: block;
+    font-size: 0.85em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 1px 1px #000;
+}
+
+.PlayerLevel {
+    display: block;
+    font-size: 0.68em;
+    font-weight: normal;
+    color: var(--txt-dim);
+}
+
+.PlayerStats {
+    font-size: 0.68em;
+    color: var(--txt-dim);
+    white-space: nowrap;
+}
+
+.BtnAttack {
+    font-size: 0.7em;
+    padding: 0.55em 1.1em;
+}
+
+/* battle event feed */
+
+.BattleEventItem {
+    background: #10131a;
+    border: 1px solid #1d222b;
+    border-left: 0.3em solid var(--blood);
+    padding: 0.55em 0.8em;
+    margin-bottom: 0.3em;
+    font-size: 0.78em;
+    font-weight: normal;
+}
+
+.BattleEventItem b {
+    color: var(--warn);
+}
+
+/* ==========================================================================
+   FIGHT BOX — VS splash
+   ========================================================================== */
+
+.FightBoxOverlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(60, 5, 5, 0.55), rgba(0, 0, 0, 0.88));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99998;
+    padding: 1em;
+}
+
+.BattleRoyaleFightBox {
+    background:
+        linear-gradient(rgba(8, 9, 12, 0.9), rgba(8, 9, 12, 0.97)),
+        url('../assets/ui/base_grid.jpg') center / cover;
+    border: 1px solid var(--blood);
+    border-top: 0.35em solid var(--blood);
+    clip-path: var(--chamfer);
+    padding: 1.2em;
+    width: 100%;
+    max-width: 26em;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 0 3em rgba(224, 24, 24, 0.5);
+}
+
+.FightTitle {
+    text-align: center;
+    font-size: 1.5em;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.7em;
+    text-shadow: 0 0.07em 0 #7a0b0b, 2px 2px 5px #000;
+}
+
+.FightColumns {
+    display: flex;
+    align-items: stretch;
+    gap: 0.6em;
+    margin-bottom: 0.9em;
+}
+
+.FightSide {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--line);
+    clip-path: var(--chamfer-sm);
+    padding: 0.8em 0.6em;
+    text-align: center;
+}
+
+.FightSide.mine {
+    border-color: var(--warn);
+    border-top: 0.25em solid var(--warn);
+}
+
+.FightSide.is-eliminated {
+    border-color: var(--blood);
+    border-top: 0.25em solid var(--blood);
+}
+
+.FightSideName {
+    font-family: var(--display);
+    font-size: 0.95em;
+    margin-bottom: 0.3em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 1px 1px #000;
+}
+
+.FightSideDamage {
+    font-size: 0.75em;
+    color: var(--blood-hi);
+    margin-bottom: 0.5em;
+    text-shadow: 1px 1px #000;
+}
+
+.FightSideHp {
+    font-size: 0.72em;
+    color: var(--txt-dim);
+    margin-top: 0.45em;
+}
+
+.FightSide.is-eliminated .FightSideHp {
+    color: var(--blood-hi);
+    font-family: var(--display);
+    letter-spacing: 0.1em;
+}
+
+.FightVs {
+    align-self: center;
+    font-family: var(--display);
+    font-size: 1.6em;
+    color: var(--blood-hi);
+    text-shadow: 0 0 0.6em rgba(224, 24, 24, 0.9), 2px 2px #000;
+}
+
+.FightLoot {
+    text-align: center;
+    background: linear-gradient(90deg, rgba(159, 232, 112, 0.12), rgba(0, 0, 0, 0.4));
+    border: 1px solid #3c4d22;
+    clip-path: var(--chamfer-sm);
+    padding: 0.5em;
+    font-size: 0.78em;
+    margin-bottom: 0.9em;
+}
+
+.FightButtons {
+    display: flex;
+    gap: 0.6em;
+    justify-content: center;
+    margin-bottom: 0.6em;
+}
+
+.NextTargetRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #1d222b;
+    border-left: 0.3em solid var(--blood);
+    padding: 0.5em 0.7em;
+    margin-bottom: 0.3em;
+    font-size: 0.76em;
+    font-weight: normal;
+}
+
+/* ==========================================================================
+   STICKY HUD
+   ========================================================================== */
+
+.BattleRoyaleStickyPanel {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 42em;
+    background: rgba(5, 6, 8, 0.97);
+    border-bottom: 2px solid var(--blood);
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 0.5em 1em;
+    z-index: 9000;
+    box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.85);
+}
+
+.BattleRoyaleStickyPanel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.45em;
+    height: 0.28em;
+    background: var(--stripes);
+    opacity: 0.7;
+}
+
+.StickyHealthSection {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+.StickyTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: 0.58em;
+    letter-spacing: 0.16em;
+    color: var(--txt-dim);
+    white-space: nowrap;
+}
+
+.StickyTitle img {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.HealthValue {
+    font-family: var(--display);
+    font-size: 0.9em;
+    color: var(--tac-green);
+    white-space: nowrap;
+    text-shadow: 1px 1px #000;
+}
+
+.StickyHealthBar {
+    flex: 1;
+}
+
+.StickyZoneSection {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.StickyZoneTimer {
+    font-family: var(--display);
+    color: var(--warn);
+    font-size: 1em;
+    text-shadow: 1px 1px #000;
+}
+
+/* ==========================================================================
+   REWARDS
+   ========================================================================== */
+
+.RewardsTip {
+    font-size: 0.75em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    text-align: center;
+    margin-bottom: 0.8em;
+}
+
+.BattleRoyaleRewardItem {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.8em;
+    border-left: 0.35em solid var(--tac-green);
+}
+
+.BattleRoyaleRewardItem.collected {
+    opacity: 0.5;
+    border-left-color: #3d454f;
+}
+
+.RewardInfo {
+    flex: 1;
+}
+
+.RewardTitle {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 1em;
+    text-shadow: 1px 1px #000;
+}
+
+.RewardMeta {
+    font-size: 0.7em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    margin: 0.25em 0;
+}
+
+.RewardAmount {
+    font-family: var(--display);
+    color: var(--tac-green);
+    font-size: 1.05em;
+    text-shadow: 1px 1px #000;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .JoinTopSection {
+        flex-direction: column;
+    }
+
+    .RouteCards {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================================
+   END SPLASH — full-screen match result (win / dead / finished)
+   ========================================================================== */
+
+.BattleRoyaleEndSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(255, 201, 38, 0.14), transparent 60%),
+        rgba(3, 4, 5, 0.94);
+}
+
+.BattleRoyaleEndSplash.open {
+    opacity: 1;
+}
+
+.BattleRoyaleEndSplash.closing {
+    opacity: 0;
+}
+
+.BattleRoyaleEndSplash.splash-dead {
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(224, 24, 24, 0.22), transparent 60%),
+        rgba(3, 4, 5, 0.95);
+}
+
+/* drifting smoke blobs */
+
+.SplashSmoke,
+.SplashSmoke::after {
+    content: '';
+    position: absolute;
+    width: 34em;
+    height: 34em;
+    border-radius: 50%;
+    filter: blur(3.5em);
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.SplashSmoke {
+    left: -12em;
+    bottom: -16em;
+    background: radial-gradient(circle, #3a3e4d, transparent 65%);
+    animation: brSmokeDrift 9s ease-in-out infinite alternate;
+}
+
+.SplashSmoke::after {
+    left: 26em;
+    bottom: 6em;
+    background: radial-gradient(circle, #2b1010, transparent 65%);
+    animation: brSmokeDrift 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes brSmokeDrift {
+    to {
+        transform: translate(4em, -3em) scale(1.15);
+    }
+}
+
+.SplashInner {
+    position: relative;
+    text-align: center;
+    max-width: 24em;
+    width: 100%;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.BattleRoyaleEndSplash.open .SplashInner {
+    transform: scale(1);
+}
+
+.SplashSkull {
+    width: 4.5em;
+    height: 4.5em;
+    margin: 0 auto 0.6em;
+    background: url('../assets/ui/skull_90.png') center / contain no-repeat;
+    filter: drop-shadow(0 0 0.9em rgba(224, 24, 24, 1));
+    animation: brPulse 1.6s infinite;
+}
+
+.SplashWinnerArt {
+    width: 16em;
+    height: 4em;
+    margin: 0 auto 0.4em;
+    background: url('../assets/ui/winner.png') center / contain no-repeat;
+    filter: drop-shadow(0 0 0.8em rgba(255, 201, 38, 0.9));
+}
+
+.SplashTitle {
+    font-family: var(--display);
+    font-size: 3.4em;
+    line-height: 0.95;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--warn);
+    text-shadow: 0 0.05em 0 #7a5a06, 0 0.12em 0.5em #000, 0 0 1.2em rgba(255, 201, 38, 0.55);
+    margin-bottom: 0.25em;
+}
+
+.splash-dead .SplashTitle {
+    color: var(--blood-hi);
+    text-shadow: 0 0.05em 0 #5c0808, 0 0.12em 0.5em #000, 0 0 1.2em rgba(224, 24, 24, 0.65);
+}
+
+.splash-finished .SplashTitle {
+    color: #fff;
+    text-shadow: 0 0.05em 0 #3d454f, 0 0.12em 0.5em #000;
+}
+
+.SplashRank {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 1.15em;
+    letter-spacing: 0.14em;
+    color: #fff;
+    background: linear-gradient(100deg, #3a0808, var(--blood));
+    clip-path: var(--chamfer-sm);
+    padding: 0.32em 1.3em;
+    margin-bottom: 0.8em;
+    text-shadow: 1px 1px #000;
+}
+
+.splash-win .SplashRank {
+    background: linear-gradient(100deg, #7a5a06, var(--warn));
+    color: #171201;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.SplashRank b {
+    font-size: 1.25em;
+}
+
+.SplashSub {
+    font-size: 0.85em;
+    font-weight: normal;
+    color: #c7ccd3;
+    margin-bottom: 1.1em;
+}
+
+.SplashSub b {
+    color: var(--warn);
+}
+
+.SplashStats {
+    display: flex;
+    gap: 0.5em;
+    justify-content: center;
+    margin-bottom: 1.3em;
+}
+
+.SplashStat {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--blood);
+    clip-path: var(--chamfer-sm);
+    padding: 0.6em 1.1em 0.5em;
+    min-width: 5.2em;
+}
+
+.splash-win .SplashStat {
+    border-top-color: var(--warn);
+}
+
+.SplashStat span {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.5em;
+    line-height: 1;
+    text-shadow: 2px 2px #000;
+}
+
+.SplashStat label {
+    font-size: 0.52em;
+    letter-spacing: 0.22em;
+    color: var(--txt-dim);
+}
+
+.BtnSplashContinue {
+    background-image: url('../assets/ui/btn_yellow.png');
+    background-size: 100% 100%;
+    clip-path: var(--chamfer-sm);
+    color: #171201;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.4);
+    font-family: var(--display);
+    font-size: 1.15em;
+    letter-spacing: 0.22em;
+    padding: 0.65em 2.6em;
+}
+
+.splash-dead .BtnSplashContinue {
+    background-image: url('../assets/ui/btn_red.png');
+    color: #fff;
+    text-shadow: 1px 1px #000;
+}
+
+/* confetti rain (win only) */
+
+.SplashConfetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ConfettiPiece {
+    position: absolute;
+    top: -5%;
+    width: 0.5em;
+    height: 0.9em;
+    opacity: 0;
+    animation: brConfettiFall 3s linear infinite;
+}
+
+@keyframes brConfettiFall {
+    0% {
+        transform: translateY(-4em) rotate(0deg);
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(560deg);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   DAMAGE FLASH — red vignette when you take a hit
+   ========================================================================== */
+
+.DamageFlash {
+    position: fixed;
+    inset: 0;
+    z-index: 99997;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(ellipse at center, transparent 42%, rgba(224, 24, 24, 0.5) 85%, rgba(140, 8, 8, 0.75)),
+        linear-gradient(rgba(224, 24, 24, 0.08), rgba(224, 24, 24, 0.08));
+}
+
+.DamageFlash.hit {
+    animation: brDamageFlash 0.55s ease-out;
+}
+
+@keyframes brDamageFlash {
+    0% {
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   GAME INTRO — boot splash (logo animation → deploying → tap to start)
+   ========================================================================== */
+
+#SplashRoot:empty {
+    display: none;
+}
+
+.GameIntroScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000 url('../assets/ui/bg_attack.jpg') center 30% / cover no-repeat;
+    cursor: pointer;
+    animation: introFadeIn 0.6s ease both;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.GameIntroScreen.leaving {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+}
+
+@keyframes introFadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.GameIntroScreen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(224, 24, 24, 0.22), transparent 60%),
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.92));
+    z-index: 0;
+}
+
+.GameIntroGlow {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: 40em;
+    height: 40em;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 201, 38, 0.16), transparent 65%);
+    z-index: 0;
+    animation: introGlowPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes introGlowPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+}
+
+.GameIntroStripe {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0.55em;
+    background: var(--stripes-red);
+    z-index: 2;
+    opacity: 0.9;
+}
+
+.GameIntroStripe.top {
+    top: 0;
+}
+
+.GameIntroStripe.bottom {
+    bottom: 0;
+}
+
+.GameIntroSkull {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    width: 3.6em;
+    height: 3.6em;
+    transform: translateX(-50%);
+    background: url('../assets/ui/skull_90.png') center / contain no-repeat;
+    filter: drop-shadow(0 0 0.6em rgba(224, 24, 24, 0.85));
+    z-index: 1;
+    opacity: 0;
+    animation: introSkullDrop 0.7s 0.15s ease both;
+}
+
+@keyframes introSkullDrop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -1.5em) scale(0.6);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+.GameIntroBody {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1.2em;
+    text-align: center;
+}
+
+.GameIntroLogo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.92;
+    font-family: var(--display);
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.GameIntroLogoLine1,
+.GameIntroLogoLine2 {
+    opacity: 0;
+    color: #fff;
+    letter-spacing: 0.14em;
+    text-shadow: 0 0.08em 0 #7a0b0b, 0 0.2em 0.6em #000;
+}
+
+.GameIntroLogoLine1 {
+    font-size: 2.3em;
+    animation: introLogoIn 0.7s 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.GameIntroLogoLine2 {
+    font-size: 4.2em;
+    margin-top: 0.02em;
+    color: var(--blood-hi);
+    text-shadow: 0 0.08em 0 #7a0b0b, 0 0 1em rgba(224, 24, 24, 0.75), 0 0.2em 0.6em #000;
+    animation: introLogoIn 0.7s 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, introLogoGlow 2.2s 1.3s ease-in-out infinite;
+}
+
+@keyframes introLogoIn {
+    0% {
+        opacity: 0;
+        transform: translateY(0.6em) scale(1.3);
+        letter-spacing: 0.5em;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: 0.14em;
+    }
+}
+
+@keyframes introLogoGlow {
+
+    0%,
+    100% {
+        text-shadow: 0 0.08em 0 #7a0b0b, 0 0 1em rgba(224, 24, 24, 0.75), 0 0.2em 0.6em #000;
+    }
+
+    50% {
+        text-shadow: 0 0.08em 0 #7a0b0b, 0 0 2em rgba(255, 65, 48, 0.95), 0 0.2em 0.6em #000;
+    }
+}
+
+.GameIntroTagline {
+    margin-top: 0.9em;
+    font-size: 0.7em;
+    letter-spacing: 0.5em;
+    color: var(--warn);
+    text-shadow: 1px 1px #000;
+    opacity: 0;
+    animation: introFadeUp 0.6s 1.05s ease both;
+}
+
+@keyframes introFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0.5em);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.GameIntroLoadBox {
+    width: 16em;
+    max-width: 70vw;
+    margin-top: 2.4em;
+    opacity: 0;
+    animation: introFadeUp 0.6s 1.3s ease both;
+}
+
+.GameIntroLoadBar {
+    position: relative;
+    height: 0.7em;
+    background: #05060a;
+    border: 1px solid #262c36;
+    overflow: hidden;
+}
+
+.GameIntroLoadFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7a0b0b, var(--blood-hi));
+    box-shadow: 0 0 0.6em rgba(224, 24, 24, 0.7);
+}
+
+.GameIntroLoadBar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 0.48em, rgba(0, 0, 0, 0.55) 0.48em 0.58em);
+    pointer-events: none;
+}
+
+.GameIntroLoadLabel {
+    margin-top: 0.5em;
+    font-size: 0.6em;
+    letter-spacing: 0.3em;
+    color: var(--txt-dim);
+    text-align: center;
+}
+
+.GameIntroLoadPct {
+    color: var(--warn);
+    margin-left: 0.4em;
+}
+
+.GameIntroTapBtn {
+    margin-top: 1.6em;
+    background: transparent;
+    border: 1px solid var(--warn);
+    color: var(--warn-hi);
+    font-family: var(--display);
+    font-size: 1.05em;
+    letter-spacing: 0.28em;
+    padding: 0.7em 2em;
+    clip-path: var(--chamfer-sm);
+    text-shadow: 0 0 0.5em rgba(255, 201, 38, 0.7), 1px 1px #000;
+    animation: brAttackPulse 1.6s infinite, introFadeUp 0.4s ease both;
+    box-shadow: 0 0 0.6em rgba(255, 201, 38, 0.45);
+}
+
+.GameIntroTapBtn.hidden {
+    display: none;
+}
+
+/* ==========================================================================
+   META ECONOMY — top stats bar (Level/Cash/Diamonds/Health) + store modal.
+   Entirely separate from in-battle Royal Health above.
+   ========================================================================== */
+
+.TopStatsBar {
+    display: flex;
+    gap: 0.35em;
+    background: #0a0c0f;
+    padding: 0.5em 0.6em;
+    border-bottom: 1px solid var(--line);
+}
+
+.StatPill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--line);
+    border-top: 2px solid #3d454f;
+    clip-path: var(--chamfer-sm);
+    padding: 0.4em 0.5em;
+    text-align: left;
+}
+
+button.StatPill {
+    cursor: pointer;
+}
+
+.StatPillIcon {
+    width: 1.3em;
+    height: 1.3em;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.StatPillEmoji {
+    font-size: 1.15em;
+    line-height: 1;
+}
+
+.StatPillBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.StatPillValue {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 0.95em;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-shadow: 1px 1px #000;
+    white-space: nowrap;
+}
+
+.StatPillSub {
+    font-size: 0.55em;
+    color: var(--txt-dim);
+    margin-top: 0.15em;
+    white-space: nowrap;
+}
+
+.StatPillCash .StatPillValue {
+    color: var(--tac-green);
+}
+
+.StatPillHealth.low .StatPillValue {
+    color: var(--blood-hi);
+    animation: brPulse 0.9s infinite;
+}
+
+.StatPillLevel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3em;
+    border-top-color: var(--warn);
+}
+
+.StatPillBadge {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 0.8em;
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: var(--warn);
+    text-shadow: 1px 1px #000;
+}
+
+.LevelXpBar {
+    height: 0.35em;
+    background: #05060a;
+    border: 1px solid #2b323d;
+    overflow: hidden;
+}
+
+.LevelXpBarFill {
+    height: 100%;
+    background: linear-gradient(90deg, #7a5a00, var(--warn));
+    transition: width 0.4s;
+}
+
+/* join panel entry cost */
+
+.JoinHealthCost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    font-size: 0.68em;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    color: var(--txt-dim);
+    margin-bottom: 0.6em;
+}
+
+.JoinHealthCost img {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+/* store modal */
+
+.StoreModalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    padding: 1em;
+}
+
+.StoreModalBox {
+    position: relative;
+    background: linear-gradient(#151920, #0d1015);
+    border: 1px solid var(--line);
+    border-top: 0.3em solid var(--warn);
+    clip-path: var(--chamfer);
+    padding: 1.3em;
+    max-width: 26em;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.StoreModalClose {
+    position: absolute;
+    top: 0.6em;
+    right: 0.6em;
+    background: transparent;
+    color: var(--txt-dim);
+    font-size: 1em;
+    padding: 0.2em 0.5em;
+}
+
+.StoreModalTitle {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 1.3em;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-bottom: 0.8em;
+}
+
+.StoreTabs {
+    display: flex;
+    gap: 0.4em;
+    margin-bottom: 0.8em;
+}
+
+.StoreTabBtn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    background: #10131a;
+    border: 1px solid var(--line);
+    color: var(--txt-dim);
+    padding: 0.55em 0;
+    font-size: 0.78em;
+}
+
+.StoreTabBtn img {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.StoreTabBtn.active {
+    background: linear-gradient(180deg, #3a2c00, var(--warn) 160%);
+    color: #171201;
+    border-color: var(--warn);
+}
+
+.StoreNeededBanner {
+    border-left: 0.35em solid var(--blood);
+    background: rgba(224, 24, 24, 0.12);
+    padding: 0.6em 0.8em;
+    font-size: 0.78em;
+    font-weight: normal;
+    margin-bottom: 0.8em;
+}
+
+.StorePanel.hidden {
+    display: none;
+}
+
+.StoreHealthRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--display);
+    font-size: 1.3em;
+    margin-bottom: 0.8em;
+}
+
+.StoreHealthRow img {
+    width: 1.6em;
+    height: 1.6em;
+}
+
+.BtnRefill {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    background-image: url('../assets/ui/btn_yellow.png');
+    background-size: 100% 100%;
+    color: #171201;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.4);
+    clip-path: var(--chamfer-sm);
+    padding: 0.6em 1em;
+    font-size: 0.85em;
+    margin-bottom: 0.5em;
+}
+
+.BtnRefill:disabled {
+    background-image: url('../assets/ui/btn_disabled.png');
+    color: #777;
+}
+
+.BtnRefillNeeded {
+    background-image: url('../assets/ui/btn_green.png');
+    color: #fff;
+    text-shadow: 1px 1px #000;
+}
+
+.StoreHint {
+    font-size: 0.68em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    line-height: 1.5;
+}
+
+.LinkGetDiamonds {
+    background: transparent;
+    color: var(--warn);
+    text-decoration: underline;
+    padding: 0;
+    font-size: 1em;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.StoreDiamondBalance {
+    font-family: var(--display);
+    font-size: 1.2em;
+    text-align: center;
+    color: var(--warn);
+    margin-bottom: 0.8em;
+    text-shadow: 1px 1px #000;
+}
+
+.DiamondPackageGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em;
+    margin-bottom: 0.8em;
+}
+
+.DiamondPackageCard {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--warn);
+    clip-path: var(--chamfer-sm);
+    padding: 0.7em 0.4em;
+    text-align: center;
+}
+
+.PackageDiamonds {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 1.1em;
+    text-shadow: 1px 1px #000;
+}
+
+.PackageLabel {
+    font-size: 0.6em;
+    font-weight: normal;
+    color: var(--txt-dim);
+    letter-spacing: 0.06em;
+    margin: 0.35em 0;
+}
+
+.PackageCta {
+    display: inline-block;
+    background: linear-gradient(180deg, #3a2c00, var(--warn) 160%);
+    color: #171201;
+    font-size: 0.65em;
+    padding: 0.25em 0.9em;
+    clip-path: var(--chamfer-sm);
+}
